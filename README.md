@@ -21,21 +21,42 @@
 
 ### 2. 安装 Skill
 
-**方式一：放入 Agent 的 skills 目录（推荐）**
+#### 方式一：让 Agent 自己装（推荐）
 
-将 `cumcm-live-workflow/` 文件夹复制到所用 Agent 的 skills 目录并重载（如 `/reload-skills`）：
+不用手动拷贝文件，把下面这段直接发给你的 Agent：
+
+```text
+请把数学建模 Skill 装到你自己的 skills 目录，并自证装好：
+1) 把 https://github.com/haoxilin/cumcm-live-workflow-skill 克隆到临时目录（只需 cumcm-live-workflow/ 子目录）；
+2) 复制到你的 skills 根目录（如 ~/.dsh/skills/cumcm-live-workflow），然后重载技能列表；
+3) 确认你能列出 skill 名 `cumcm-live-workflow`；
+4) 跑 `scripts/env_check.ps1 -ProjectRoot <我的题目目录>`，把「竞赛模式 / 推荐引擎 / 缺失项」报给我。
+```
+
+装完让它自证三件事，缺一件就是没装好：**技能名可见 → 脚本能跑 → `.mcm_env.json` 已生成**。
+
+#### 方式二：手动放进 skills 目录
+
+把 `cumcm-live-workflow/` 整个文件夹复制到对应目录，然后重载（如 `/reload-skills`、重启会话或重开 IDE）：
 
 | Agent | 常见 skills 目录 |
 |---|---|
-| Claude Code | `~/.claude/skills/` 或项目内 `.claude/skills/` |
-| Cursor | 项目内 `.cursor/skills/` |
-| Cline / Roo Code / Codex | `~/.cline/skills/`、`~/.roo/skills/`、`~/.codex/skills/` |
-| Windsurf | 项目内 `.windsurf/skills/` |
-| Hermes | 桌面版 `data\hermes-home\skills\software-development\`；CLI 版 `~/.hermes/skills/` |
+| **DeepSeek Harness（DSH）** | `~/.dsh/skills/` |
+| **Claude Code** | `~/.claude/skills/` 或项目内 `.claude/skills/` |
+| **Codex CLI（OpenAI）** | `~/.codex/skills/` |
+| **Cursor** | 项目内 `.cursor/skills/` |
+| **Windsurf** | 项目内 `.windsurf/skills/` |
+| **Cline** | `~/.cline/skills/` |
+| **Roo Code** | `~/.roo/skills/` |
+| **Gemini CLI** | 走扩展机制（`gemini extensions install <仓库地址>`），目录以其官方文档为准 |
+| **Trae / Qwen Code / 通义灵码等** | `~/.<agent>/skills/` 一类约定，以其官方文档为准 |
+| **Hermes** | 桌面版 `data\hermes-home\skills\software-development\`；CLI 版 `~/.hermes/skills/` |
 
-**方式二：通用加载**
+> 各 Agent 的目录名和重载方式随版本变化，**以官方文档为准**；装完用一句「列一下你读到的 skill 名」验证最稳。
 
-如果使用的 Agent 不支持 skills 目录机制，直接在对话开头让它读取 `cumcm-live-workflow/SKILL.md` 并按其中流程执行即可。
+#### 方式三：不安装，直接加载
+
+Agent 不支持 skills 机制时，在对话开头让它读取 `cumcm-live-workflow/SKILL.md` 并按其中流程执行即可（功能等价，只是不会自动出现在技能列表里）。
 
 ### 3. 开始使用
 
@@ -86,5 +107,5 @@ cumcm-live-workflow-skill/
 
 ## 更新日志与许可
 
-- 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)（当前版本为 v5.2.2）。
+- 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)（当前版本为 v5.2.3）。
 - 许可协议：MIT © 2026 haoxilin

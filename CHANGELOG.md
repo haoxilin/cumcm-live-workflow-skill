@@ -1,5 +1,14 @@
 # 更新日志（Changelog）
 
+## v5.2.3（2026-12-11）· README 安装章节重排
+
+- **「让 Agent 自己装」升为方式一（推荐）**：给出可直接粘贴的安装提示词，并要求 Agent 自证三件事——技能名可见 → `env_check.ps1` 能跑 → `.mcm_env.json` 已生成
+- 方式二（手动复制）表格更新为常用 Agent：DSH `~/.dsh/skills/`、Claude Code、Codex CLI、Cursor、Windsurf、Cline、Roo Code、Gemini CLI（扩展机制）、Trae/Qwen Code 等（标注"以官方文档为准"）
+- 方式三（不安装直接加载 SKILL.md）保留，说明其与安装版的功能差异
+- 版本号同步为 v5.2.3
+
+---
+
 ## v5.2（2026-12-11）· 竞赛模式自适应 + 环境自检脚本化
 
 ### 竞赛模式（国赛 / 美赛自动切换）
