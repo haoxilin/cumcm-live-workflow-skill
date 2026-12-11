@@ -44,11 +44,15 @@
 | **DeepSeek Harness（DSH）** | `~/.dsh/skills/` |
 | **Claude Code** | `~/.claude/skills/` 或项目内 `.claude/skills/` |
 | **Codex CLI（OpenAI）** | `~/.codex/skills/` |
+| **opencode** | 项目内 `.opencode/`，全局 `~/.config/opencode/`（agent / skill 定义在此，具体子目录以官方文档为准） |
 | **Cursor** | 项目内 `.cursor/skills/` |
 | **Windsurf** | 项目内 `.windsurf/skills/` |
+| **Google Antigravity** | 项目内 `.agents/`（`AGENTS.md`、`rules/`；skills 子目录以官方文档为准） |
 | **Cline** | `~/.cline/skills/` |
 | **Roo Code** | `~/.roo/skills/` |
 | **Gemini CLI** | 走扩展机制（`gemini extensions install <仓库地址>`），目录以其官方文档为准 |
+| **WorkBuddy** | 以官方文档为准（多为 `~/.workbuddy/skills/` 一类约定） |
+| **zcode** | 以官方文档为准（多为 `~/.zcode/skills/` 一类约定） |
 | **Trae / Qwen Code / 通义灵码等** | `~/.<agent>/skills/` 一类约定，以其官方文档为准 |
 | **Hermes** | 桌面版 `data\hermes-home\skills\software-development\`；CLI 版 `~/.hermes/skills/` |
 
@@ -107,5 +111,5 @@ cumcm-live-workflow-skill/
 
 ## 更新日志与许可
 
-- 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)（当前版本为 v5.2.3）。
+- 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)（当前版本为 v5.2.4）。
 - 许可协议：MIT © 2026 haoxilin

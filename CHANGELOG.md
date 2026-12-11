@@ -1,5 +1,13 @@
 # 更新日志（Changelog）
 
+## v5.2.4（2026-12-11）· 安装表格补充 Agent
+
+- 新增 **opencode**（`.opencode/` / `~/.config/opencode/`，已核对官方 docs/agents 页）、**Google Antigravity**（`.agents/`，含 `AGENTS.md` 与 `rules/`，已核对官方 docs/rules 页）
+- 新增 **WorkBuddy**、**zcode**（目录约定未在公开文档中确认，标注"以官方文档为准"）
+- 版本号同步为 v5.2.4
+
+---
+
 ## v5.2.3（2026-12-11）· README 安装章节重排
 
 - **「让 Agent 自己装」升为方式一（推荐）**：给出可直接粘贴的安装提示词，并要求 Agent 自证三件事——技能名可见 → `env_check.ps1` 能跑 → `.mcm_env.json` 已生成
