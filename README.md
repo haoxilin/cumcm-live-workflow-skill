@@ -205,13 +205,13 @@ AI 会依次执行：**读题自查 → 建模出图 → LaTeX 论文 → 交叉
 
 1. 编辑 `cumcm-live-workflow/SKILL.md` 或 `README.md`
 2. `git add -A && git commit`（提交说明写明版本号）
-3. `git push origin main`（本地仓库已配置认证与代理，无需额外操作）
+3. `git push origin main`（先完成一次认证：推荐 GitHub CLI `gh auth login`，或安装 Git Credential Manager；**不要把 PAT 写进 git 配置**）
 4. 有新版本时：重打包 `cumcm-live-workflow-skill-vX.Y.zip`（内容：README.md + cumcm-live-workflow/SKILL.md），创建新 Release 并上传 zip 附件
 
-**本地推送认证说明**（维护者须知）：仓库级 `.git/config` 已配置 `http.extraheader`（`Authorization: Basic <base64(用户名:token)>`，基于 GitHub Personal Access Token）与 `http.sslbackend=openssl`；推送前设置代理环境变量（本机 `HTTPS_PROXY=http://127.0.0.1:7897`）。GitHub 的 git 端点只接受 Basic 认证（Bearer/token 方案会 401），且 extraheader 是**多值配置**，重复设置会导致 "Duplicate header: Authorization" 400 错误——设置前先 `git config --unset-all http.extraheader`。
+**关于推送认证**（维护者须知）：本仓库**不在 `.git/config` 里保存任何凭证**。历史版本曾用 `http.extraheader=Authorization: Basic <base64>` 写入 PAT，导致两条后果：① token 以明文落在本地配置里；② 换 token 时必须先 `git config --unset-all http.extraheader`，否则会与 URL 凭证冲突并报 `Duplicate header: Authorization`。现已移除，之后按下面的顺序认证：
 
-> 对使用者的要求：`git clone` 或 `git pull` 即可获取更新；zip 通过 Releases 页面下载。
-> 安全提示：若 PAT 需轮换，请到 GitHub Settings → Developer settings → Personal access tokens 撤销旧 token，并在本地重跑 `git config http.extraheader "Authorization: Basic <base64(用户名:新token)>"`。
+1. 一次性推送：`git -c credential.helper= push https://<user>:<token>@github.com/haoxilin/cumcm-live-workflow-skill.git main`（用完立即在 GitHub 撤销该 token）；
+2. 长期方案：装 `Git Credential Manager` 或 `GitHub CLI`，由它们托管凭证，git 配置里不留任何密钥。
 
 ## 许可
 

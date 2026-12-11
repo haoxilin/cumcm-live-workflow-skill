@@ -39,7 +39,7 @@
 
 ## 第 5 步：敏感性分析（对应技能 §2/§8 实跑红线）
 
-- 对 $k$ 和 $Q_{in}$ 各做 $\pm5\%$ 扰动，用 `references/sensitivity_framework.py` 跑：
+- 对 $k$ 和 $Q_{in}$ 各做 $\pm5\%$ 扰动，用 `cumcm-live-workflow/references/sensitivity_framework.py` 跑：
   - $Q_{in}$ 是该系统的**正向驱动**，$\pm5\%$ 对到达时刻影响约 $\mp 5\sim10\%$（超线性，因 $\sqrt{h}$ 耦合）；
   - $k$ 负向扰动（泄流变小）使到达更快，正向相反——**响应不对称**，如实呈现。
 - 结论必须带数值，禁止写"较稳健"三个字了事。
