@@ -101,7 +101,8 @@ cumcm-live-workflow-skill/
 │   │   └── audit_refs.py                  # 文档引用与凭证残留检查
 │   ├── references/
 │   │   ├── verify_xlsx_rows.py            # 结果模板行映射与数值校验
-│   │   ├── verify_pdf_metrics.py          # PDF 结构、越界、匿名与关键数字体检
+│   │   ├── verify_pdf_metrics.py          # PDF 结构、main.log、bib引用、字号与去AI体检
+│   │   ├── mcm_deai_review_prompt.md      # 美赛英文论文去 AI 化外审提示词
 │   │   └── sensitivity_framework.py       # 敏感性分析批量运行框架
 │   ├── 硬性要求/                           # 当届官方规则（需自行放入）
 │   └── 参考材料/                           # 赛题、附件、获奖论文与文献（需自行放入）
@@ -111,5 +112,5 @@ cumcm-live-workflow-skill/
 
 ## 更新日志与许可
 
-- 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)（当前版本为 v5.2.4）。
+- 完整版本变更记录见 [CHANGELOG.md](./CHANGELOG.md)（当前版本为 v5.3）。
 - 许可协议：MIT © 2026 haoxilin

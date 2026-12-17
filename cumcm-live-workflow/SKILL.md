@@ -277,6 +277,18 @@ AI 工具使用声明
 - **附录小节标题过长会溢出右边距**：`\subsection*{附录X：...（script.py）}` 超宽时在括号前加 `\\` 换行
 - **竞赛论文禁用"与官方答案一致"表述**：验证必须建立在物理合理性/解析推导/双判据互证上（"与解析推导吻合""双重判据互证"）
 
+### 3.5 美赛 MCM/ICM 实战硬门禁、去 AI 化与外部验证规范（2026A 实战沉淀）
+
+1. **JSON 宏绑定防 6 位小数泄漏（`\edef` 预展开）**：所有正文与 Summary 数值须经 `results_macros.tex` 宏输出；`\resf[k]{key}` / `\ressci[k]{key}` 必须先 `\begingroup\edef\x{\endgroup\noexpand\num[...]{\@nameuse{res@#2}}}\x` 预展开，禁用直接 `\expandafter\num...\csname`，并扫描 PDF 确认除 DOI 外**零 5+ 位未舍入小数**。
+2. **`main.log` 与 `100%` 文献引用硬门禁**：编译两遍后必须直接检查主日志 `main.log`（不可仅看终端返回或第二遍临时 log），确认 **`Overfull \hbox = 0`**、**`Undefined = 0`**；提取所有 `\bibitem` 与 `\cite`，要求 **零未引用文献**；`review_packet.md` 须嵌入正文用到的全部 JSON 数据块与种子。
+3. **美赛去 AI 化与自然学术写作铁律**（外审提示词见 `references/mcm_deai_review_prompt.md`）：
+   - **限制粗体列表**：除 T1–T4 任务表与 A1–A6 核心假设外，结果讨论、数值验证、边界消融、策略排行、优缺点全部写成连贯自然段，禁止 `\item \textbf{...}:` 与博客式小标题；
+   - **清除序数支架与戏剧化动词**：禁止 `First, ... Second, ... Third, ...` 连环过渡；减少 `Whereas/Rather than/while simultaneously` 套话；禁 `Cliff / regime flip / establishes / exposes / cleanly isolates / masquerading / validation pillars`；正文严格 **`0` 处 Unicode 破折号 `—`**；
+   - **宏键 100% 不变性断言**：语言润色前快照全部 `\res`/`\resf`/`\ressci` 键集合，改写后断言 `after_keys == before_keys`，严防丢失量化证据或统计限定词（`conditional` / `non-protocol`）。
+4. **物理建模与外部数据验证防泄漏（冲 O 档标配）**：
+   - 分段 Arrhenius 须在分段点 $T_0$ 做 $C^0$ 连续拼接；PMIC 闭合判别式 $\Delta<0$ 由 ODE event 终止而非 `\max(\Delta,0)` 硬截断；恒流/恒阻与 $\dot{C}_j$ 等省略项须实跑消融量化；
+   - 若引用公开数据（如 NASA/CALCE），室温数据不可宣称辨识了低温活化能；应补充真实 CC-BY 实验室数据**严格防泄漏拆分（Calibration 辨识 vs. Out-of-Sample Dynamic Holdout 前向预测）**，报告 Voltage/Temperature **RMSE、MAE、$R^2$** 及 0/1/2-RC 对比。
+
 ## 4. 交叉审阅（关键增值环节）
 
 用户会把论文交给其他 AI 审阅，反馈逐条处理。处理模板：
@@ -336,7 +348,7 @@ AI 工具使用声明
 - **叙事与附录代码一致性**：正文对早期方案/判据的描述必须与附录代码注释一致（如"旧判据得到明显偏早的时刻"而非"全程无碰撞"），评委必对照附录代码抓矛盾
 - **误差百分比口径**：明确分母（以真值为基准 vs 以粗采样为基准），统一口径表述，避免"误差13%"歧义
 - **编号体系 v8**：列表 `(\arabic*)` 阿拉伯小括号（2026-08 经咨询确认与公式号不混淆，勿用罗马）；align 多行公式 `\notag` 只留一个号；图表引用全部 `\ref/\eqref`；正文每个展示公式都编号，勿用 `\[...\]` 裸公式
-- **LaTeX QA 管线**：两遍 xelatex → 日志查 `^!`/undefined/`Overfull \hbox` 分级（正文段落 >15pt 必修，代码附录长行可忽略）→ PDF 文本层抽查关键内容（AI 声明页码、新表页码、量化数字出现次数）
+- **LaTeX QA 管线**：两遍 xelatex/pdflatex → **直接检查主日志 `main.log`** 查 `^!`/undefined/`Overfull \hbox`（正文/公式/表强制 `= 0`）、`\bibitem` 100% 引用、除 DOI 外零 5+ 位未舍入小数 → PDF 文本层抽查关键内容（AI 声明页码、新表页码、量化数字、PyMuPDF `<6 pt` 缩放小字）
 - **程序化表格体检**（PyMuPDF）：统计每页 booktabs 横线 bbox → 全表左右边缘应对齐版心（如 89.9~505.4pt）；提取单元格字号判断表内/表间字号是否一致；宽表拆分后逐表复查
 - **宽表排版**：文件列表/长内容表格用 `tabularx` X 列自动换行（比 resizebox 缩字清晰），超宽内容合并行
 - **整改后联动检查**：摘要数字 ↔ 敏感性表 ↔ 附录脚本 ↔ 支撑材料 npz 四者一致；自查报告追加"整改完成记录"（含每项修复+成品页码）

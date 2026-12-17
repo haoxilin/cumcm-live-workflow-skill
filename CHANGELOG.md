@@ -1,5 +1,15 @@
 # 更新日志（Changelog）
 
+## v5.3（2026-12-17）· 2026A 美赛全流程实战经验与硬门禁升级
+
+### 美赛硬门禁与物理严谨性（新增 §3.5）
+- 新增 `SKILL.md` §3.5：**JSON 宏 `\edef` 预展开**（根治 `siunitx` 6 位未舍入小数泄漏）、`main.log` 零 `Overfull` 与 `100% \bibitem` 引用强制门禁、分段 Arrhenius $C^0$ 拼接、PMIC 事件边界不截断、以及“Calibration vs Out-of-Sample Dynamic Holdout”公开实测外部验证规范。
+- 强化去 AI 化写作规范：除 T1–T4 / A1–A6 外禁用 `\item \textbf{...}:` 列表、清除 `First,/Second,/Third,` 序数支架与正文 Unicode `—`、并在改写前后强制断言 **`100%` 宏键不变性**。
+
+### 工具脚本与模板同步升级
+- 升级 `cumcm-live-workflow/references/verify_pdf_metrics.py`：支持 `--mode auto|cumcm|mcm`、`--log <main.log>`、`--tex-dir <paper/>`，一次自动校验美赛 AI 报告豁免页数、`main.log` Overfull/Undefined、`\bibitem` 零漏引、5+ 位小数泄漏、PyMuPDF `<6 pt` 图内字号与去 AI 指纹。
+- 新增 `cumcm-live-workflow/references/mcm_deai_review_prompt.md`：沉淀独立去 AI 化外审提示词，可配合 `audit_refs.py` 一键体检。
+
 ## v5.2.4（2026-12-11）· 安装表格补充 Agent
 
 - 新增 **opencode**（`.opencode/` / `~/.config/opencode/`，已核对官方 docs/agents 页）、**Google Antigravity**（`.agents/`，含 `AGENTS.md` 与 `rules/`，已核对官方 docs/rules 页）
